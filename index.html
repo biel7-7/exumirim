@@ -1,62 +1,93 @@
-*<!DOCTYPE html>
-<html lang="pr-br">
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>blog</title>
-<style>
-header{
-background-color:#C1DFFF;
-color:#000000;
-text-align: center;
-max-width: 800px;
-margin: 0 auto;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direto ao ponto - Blog</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 16px;
+    }
 
-main{
-background-color:#FFFFFF;
-color:#1c256e;
-max-width: 800px;
-margin: 0 auto;
-padding: 16px;
-display: flex;
-}
-img{
-width: 80px;
-height: 80px;
+    header {
+      background-color: #C1DFFF;
+      color: #000000;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 16px;
+    }
 
-}
-</style>
+    main {
+      background-color: #FFFFFF;
+      color: #1c256e;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      gap: 16px;
+    }
+
+    img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+    }
+
+    article {
+      margin-bottom: 24px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 16px;
+    }
+
+    article:last-child {
+      border-bottom: none;
+    }
+  </style>
 </head>
 
 <body>
-<header>
-<h1>Direto ao ponto</h1>
-<p>Mostrar que saber sobre jogos não é dificil</p>
-</header>
-<main>
-<img src="imagem-blog.png" alt="Logo circular com fundo escuro exibindo a parte dianteira de um carro esportivo vermelho. Uma flecha branca em diagonal
-corta o centro da imagem, apontando para cima e para a direita. Abaixo do veículo, está escrito em letras maiúsculas brancas o texto "DIRETO AO PONTO">
-<div>
-<h2>Meu preimeiro post</h2>
-<p>Por Gabriel Costa</p>
-<p>Boas vindas ao meu site!
-aqui vou compartilhar dicas
-sobre jogos e curiosidades sobre a area. </p>
-<button>❤️ <span>0</span></button>
-<div>
+  <header>
+    <h1>Direto ao ponto</h1>
+    <p>Mostrar que saber sobre jogos não é difícil</p>
+  </header>
 
-</main>
-<body>
-<script>
-const botao = document.querySelector("button");
-botao.addEventListener("click", botaoClicado);
+  <main>
+    <img src="imagem-blog.png" alt="Logo circular com fundo escuro exibindo a parte dianteira de um carro esportivo vermelho. Uma flecha branca em diagonal corta o centro da imagem, apontando para cima e para a direita. Abaixo do veículo, está escrito em letras maiúsculas brancas o texto DIRETO AO PONTO">
+    
+    <div>
+      <!-- Novo post sobre o que são jogos -->
+      <article>
+        <h2>Afinal, o que são jogos?</h2>
+        <p><strong>Por Gabriel Costa</strong></p>
+        <p>De forma simples, um jogo é uma atividade estruturada com regras, objetivos e desafios, criada para entreter, ensinar ou testar habilidades.</p>
+        <p>Nos videogames, essa experiência ganha vida por meio da interatividade: você não apenas assiste a uma história, mas controla as ações e decide os rumos da partida. Seja explorando mundos abertos, resolvendo quebra-cabeças ou competindo em equipe, os jogos combinam arte, programação e diversão em um só lugar.</p>
+        <button class="btn-curtir">❤️ <span>0</span></button>
+      </article>
 
-function botaoCLicado(){
-console.log("fui clicado");
-let texto = botao.querySelector("span");
-texto.textContent++;
-}
+      <!-- Seu primeiro post -->
+      <article>
+        <h2>Meu primeiro post</h2>
+        <p><strong>Por Gabriel Costa</strong></p>
+        <p>Boas-vindas ao meu site! Aqui vou compartilhar dicas sobre jogos e curiosidades sobre a área.</p>
+        <button class="btn-curtir">❤️ <span>0</span></button>
+      </article>
+    </div>
+  </main>
 
-</script>
+  <script>
+    // Seleciona todos os botões de curtir da página
+    const botoes = document.querySelectorAll(".btn-curtir");
+
+    botoes.forEach(function(botao) {
+      botao.addEventListener("click", function() {
+        let contador = botao.querySelector("span");
+        contador.textContent = Number(contador.textContent) + 1;
+      });
+    });
+  </script>
+</body>
 </html>
